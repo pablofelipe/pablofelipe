@@ -14,7 +14,7 @@ Brazil · UTC-3 · [Portfolio](https://pablofelipe.github.io/) · [LinkedIn](htt
 
 20+ years building backend platforms in mission-critical, regulated domains: trading
 and market-data systems, payment authorization, financial middle-office, and for the
-last 10 years a multi-country compliance platform at Oracle — 25 countries, 10+
+last 10 years a multi-country compliance platform at Oracle — 25+ countries at roughly 196,000 sites, 10+
 regulatory regimes, an estimated 3.9+ million transactions per day in aggregate. In
 this environment, correctness, traceability, and operational reliability matter more
 than raw throughput: an error in the tax calculation engine is a compliance failure,
@@ -31,7 +31,7 @@ arguments, and audits that stay in the repo even when they found something. The 
 **[github.com/pablofelipe/tax-research-copilot](https://github.com/pablofelipe/tax-research-copilot)**
 · Apache-2.0 · early development
 
-A multi-step research assistant for Brazil's consumption tax reform, built as a 5-node
+Solo-built project. A multi-step research assistant for Brazil's consumption tax reform, built as a 5-node
 LangGraph state graph — Planner → Researcher → Critic → Evaluator → Report Generator —
 checkpointed in PostgreSQL, so a pause for human review survives a process restart
 instead of losing the run. The Evaluator aggregates per-sub-answer confidence and forces
@@ -54,12 +54,12 @@ credentials are provisioned on request.
 **[github.com/pablofelipe/ncm-classifier-ai](https://github.com/pablofelipe/ncm-classifier-ai)**
 · Apache-2.0
 
-A RAG pipeline that classifies Brazilian products into 8-digit NCM fiscal codes,
+Solo-built project. A RAG pipeline that classifies Brazilian products into 8-digit NCM fiscal codes,
 grounded on the official TIPI table. Built eval-first: every architectural change is
 gated by a measured eval delta across accuracy, calibration, latency, and cost per
 classification — including the changes that did not work, which stay in the decision log.
 Current numbers: **71.7% top-1 and 75.7% top-3 on a 350-case evaluation set**, ~2.1s
-median latency, R$0.000221 per classification, about 450x under the project's own cost
+median latency, R$0.000221 per classification (estimate from 2 measured calls), about 450x under the project's own cost
 budget.
 
 Retrieval and rerank sit behind swappable hexagonal adapters (dense e5-small, or hybrid
@@ -83,7 +83,7 @@ completion content. 23 ADRs and current numbers live in the repo README.
 
 **[github.com/pablofelipe/easydora](https://github.com/pablofelipe/easydora)**
 
-A polyglot, event-driven e-commerce platform (Go, Spring Boot, FastAPI, SvelteKit), each
+Solo-built project. A polyglot, event-driven e-commerce platform (Go, Spring Boot, FastAPI, SvelteKit), each
 stack chosen for its workload, not for convenience. All eight services are implemented
 and building. Every cross-service interaction flows through RabbitMQ topic exchanges; the
 Outbox Pattern guarantees an event is never silently lost between a database commit and
@@ -109,7 +109,7 @@ services; a single login produces a trace spanning 6 services and 13 spans.
 
 **[github.com/pablofelipe/SmartCondo](https://github.com/pablofelipe/SmartCondo)**
 
-A full-stack condominium administration platform, with ASP.NET Core 8 on the backend
+Solo-built project. A full-stack condominium administration platform, with ASP.NET Core 8 on the backend
 (REST + GraphQL via HotChocolate), React 19 + TypeScript PWA on the frontend, PostgreSQL
 behind EF Core. Where the two AI projects above explore orchestration and evaluation and
 EasyDora explores distributed systems, this one demonstrates my primary .NET application
@@ -142,7 +142,7 @@ and GraphQL surfaces returned no findings above medium risk.
 
 ## Production Context (Oracle)
 
-- Architectural authority over a **multi-country** compliance platform spanning 25
+- Architectural authority over a **multi-country** compliance platform spanning 25+
   countries and 10+ regulatory regimes — reviewing critical design decisions and staying
   hands-on in core backend components. Built the platform's original .NET Framework core
   from scratch, in production 8+ years; the resulting multi-country core cut new-country
@@ -158,13 +158,13 @@ and GraphQL surfaces returned no findings above medium risk.
 - Led the end-to-end redesign of an 8-year legacy fiscal interface into a modular
   JavaScript architecture on Simphony's extensibility platform, driven by Brazil's tax
   reform and the SAT/MFE decommissioning — architecture, standards, and implementation
-  strategy end to end, fully hands-on, with full production rollout in **3 months**. It is
+  strategy end to end, fully hands-on, with the first Brazil version in about **5 months** (7 estimated), in production with customers since May 2026. It is
   active in Brazil and runs natively on Windows, Linux, and Android
 - On my own initiative, with no assigned activity for it, proved that country-specific
   .NET logic can run on Android against a JavaScript core via an embedded V8 engine,
   removing the need to rewrite 10+ remaining connectors and cutting the Android rollout
-  projection from years to months. Also built **540+ automated unit tests**, enforced at
-  70%+ line / 75%+ branch coverage in the release pipeline
+  projection from years to months. Also built **1,300+ unit tests** across the JavaScript and .NET codebases; the
+  JavaScript suite (~870) is enforced at 70%+ line / 75%+ branch coverage in the release pipeline
 - Delivered LGPD data-privacy controls in the .NET core: consent before storing personal
   data, PII log-leak prevention, and sensitive-field encryption
 - Built the LATAM team's internal Jenkins release platform, now used by 10+ professionals
